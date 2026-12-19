@@ -16,6 +16,10 @@ For example, remove the five points of a parabola from a plane of order five emb
 - Section 6 strengthens Conjecture 21 of [Fancsali, Sziklai and Takáts](https://doi.org/10.1007/s10801-012-0357-1). A separate construction refutes Conjecture 20.
 - Section 7 gives a larger field of representation for linear sets without points of weight one and determines the interval of representing ranks. The original subspace may be smaller than the larger-field span.
 
+## Companion paper
+
+[Counting linear sets of high minimum weight on a projective line](https://github.com/SaarShai/linear-set-counts) uses Proposition 7.1 to prove completeness of two binary catalogues with 23 and 43 projective semilinear classes. Its rank-four count is independent of the completion theorem.
+
 ## Reproduction and status
 
 Run `bash verify/run.sh` from the repository root with a C++20 compiler and Python 3. Compare with [recorded output](verify/all.log). Run `shasum -a 256 -c SHA256` to check file integrity. Build the paper with `cd paper && tectonic -X compile completion.tex`.
