@@ -7,3 +7,14 @@ authors:
     orcid: "https://orcid.org/0009-0002-2266-7909"
 url: "https://github.com/SaarShai/affine-completion"
 date-released: 2026-12-19
+repository-code: "https://github.com/SaarShai/affine-completion"
+preferred-citation:
+  type: unpublished
+  title: "Completing finite point sets without adding directions"
+  authors:
+    - family-names: Shai
+      given-names: Saar
+      orcid: "https://orcid.org/0009-0002-2266-7909"
+  year: 2026
+  notes: "Working preprint"
+  url: "https://github.com/SaarShai/affine-completion/blob/main/paper/completion.pdf"
