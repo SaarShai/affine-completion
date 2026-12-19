@@ -1,0 +1,20 @@
+q=9 directions tested 8 cores 1 checked 1 with extraneous candidates 0
+  slopes=4 points=9 cores=1
+q=16 directions tested 1471 cores 1 checked 1 with extraneous candidates 0
+  slopes=5 points=16 cores=1
+q=25 directions tested 1698160 cores 1 checked 1 with extraneous candidates 0
+  slopes=6 points=25 cores=1
+q=27 directions tested 7119516 cores 41 checked 41 with extraneous candidates 40
+  slopes=4 points=9 cores=1
+  slopes=10 points=27 cores=16
+  slopes=13 points=27 cores=24
+U = {0,1} times [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23]
+All 496 pairs checked. Each of the 16352 outside points adds a direction.
+Horizontal H has exponents [4, 8, 16] and s,t = 2 4
+PASS. Direction counts by (s,t): {(16, 16): 1, (2, 4): 16}
+GF(4)^2 binary spaces 67, noncollinear 46, direction sets 11, by d_max {1: 10, 2: 1}
+GF(4)^3 binary spaces 2825, noncollinear 2740, direction sets 802, by d_max {1: 780, 2: 22}
+GF(8)^2 binary spaces 2825, noncollinear 2689, direction sets 247, by d_max {1: 246, 3: 1}
+GF(16)^2 binary spaces 417199, noncollinear 416076, direction sets 14655, by d_max {1: 14586, 2: 68, 4: 1}
+Totals 422916 421551 15715
+PASS

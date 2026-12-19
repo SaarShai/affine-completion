@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the working preprint."
+title: "Completing finite point sets without adding directions"
+authors:
+  - family-names: Shai
+    given-names: Saar
+    orcid: "https://orcid.org/0009-0002-2266-7909"
+url: "https://github.com/SaarShai/affine-completion"
+date-released: 2026-12-19

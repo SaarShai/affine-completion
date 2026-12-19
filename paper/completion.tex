@@ -1,0 +1,869 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{0,74,92}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\hypersetup{colorlinks=true,allcolors=ink}
+\setlength{\emergencystretch}{1em}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\divx}{div}
+
+\newcommand{\F}{\mathbb{F}}
+
+\title{Completing finite point sets without adding directions}
+\author{Saar Shai}
+\date{\small Working preprint \enspace$\cdot$\enspace 19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $U$ be a finite noncollinear set of points in an affine space over a field $E$.
+Suppose that for each direction determined by $U$, every line in that direction meeting $U$ contains at least three points of $U$.
+We prove that $E$ contains a finite subfield $K$ such that the affine span of $U$ over $K$ is its unique largest extension with the same directions.
+The order of $K$ equals the smallest occupied line size in the extension.
+The original set fills its extension exactly when it attains the same minimum.
+We use a bivariate interpolant to control ratios of collinear differences and count dilations that preserve the extension.
+This argument applies in arbitrary dimension without any assumption of additivity or divisibility of the line sizes.
+In a finite plane we prove a stronger form of Conjecture~21 of Fancsali, Sziklai and Tak\'ats.
+A separate construction gives infinitely many maximal counterexamples to their Conjecture~20.
+For linear sets without points of weight one, we obtain a larger field of representation without a lower bound on the base field and determine all possible representing ranks.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Directions in affine spaces, unique completion, finite subfields, linear sets, Desarguesian nets, R\'edei polynomials.
+
+\smallskip
+\noindent\textbf{MSC 2020.} 51E20, 51E21, 05B25, 11T06.
+
+\section{Introduction}
+
+Let $U$ be a finite noncollinear subset of an affine space over a field $E$.
+The set $D$ of directions determined by $U$ consists of all one-dimensional $E$-subspaces spanned by differences of distinct points in $U$.
+Put $N = |U|$, $\delta = |D|$, and
+\[
+r = \min_{P \in U,\, d \in D} |U \cap (P + d)|.
+\]
+The minimum runs over all pairs $(P, d) \in U \times D$ and therefore includes singleton intersections.
+A point $Q$ of the ambient affine space is called \emph{admissible} for $(U, D)$ if $Q - P \in \bigcup_{d \in D} d$ for every $P \in U \setminus \{Q\}$, so that adjoining $Q$ to $U$ introduces no direction outside $D$.
+Let $V$ denote the set of all admissible points, which includes $U$.
+For a subfield $K \subseteq E$, write $\aff_K U$ for the affine $K$-span of $U$, namely $P_0 + \Span_K(U - P_0)$ for any chosen point $P_0 \in U$.
+
+\begin{theorem}\label{thm:main}
+Let $U$ be a finite noncollinear subset of an affine space over a field $E$ with direction set $D$.
+Put $N = |U|$, $\delta = |D|$, and $r = \min_{P \in U,\, d \in D} |U \cap (P + d)|$.
+\begin{enumerate}
+\item[(a)] If $N \ge \delta$, then the set $V$ of admissible points is finite and has direction set $D$.
+In particular, $V$ is the unique largest extension of $U$ with direction set $D$.
+\item[(b)] If $r \ge 3$, then $E$ has positive characteristic and contains a finite subfield $K$ of order $k$ such that
+\[
+V = \aff_K U, \qquad
+k = \min_{P \in V,\, d \in D} |V \cap (P + d)| \ge r, \qquad
+U = V \iff r = k.
+\]
+\end{enumerate}
+\end{theorem}
+
+Counting the points of $U \setminus \{P\}$ along the $\delta$ lines $P + d$ through a fixed point $P \in U$ gives $N - 1 \ge (r - 1)\delta$.
+Hence $r \ge 3$ forces $N \ge 2\delta + 1 > \delta$, so part~(a) applies throughout part~(b).
+
+\paragraph{A set with mixed line sizes.}
+Inside $\F_{25}^2$ remove the parabola $\{(x,x^2):x\in\F_5\}$ from the subplane $\F_5^2$ and call the remaining twenty points $U$.
+Each line of the subplane loses at most two points, so all six subplane directions persist.
+Every ambient line in one of those directions meeting $U$ cuts the subplane in a subplane line.
+A secant to the parabola retains three points and a vertical line retains four.
+Thus $r=3$, although no integer greater than one divides every occupied line size.
+The completion is the entire subplane.
+Indeed, an admissible point outside the subplane would lie on two nonparallel joining lines through points of $U$, since $U$ is noncollinear.
+Both lines extend subplane lines, so their intersection belongs to the subplane.
+
+Direction problems in $\AG(2, q)$ originate with R\'edei~\cite{Redei1970}.
+For a $q$-point graph in $\AG(2, q)$ missing a direction, Blokhuis, Ball, Brouwer, Storme, and Sz\H{o}nyi~\cite{BBBSS1999} and Ball~\cite[Theorem~1.1]{Ball2003} established $\F_s$-linearity when $s>2$ is the largest power of the characteristic dividing all occupied line sizes in determined directions. Here linearity is understood after translation.
+Sz\H{o}nyi~\cite{Szonyi1996,Szonyi1999} studied extending partial sets of size close to $q$ without adding directions using algebraic curves.
+Fancsali, Sziklai, and Tak\'ats~\cite{FST2013} extended the R\'edei-polynomial framework to arbitrary subsets of $\AG(2, q)$ of size at most $q$ and posed Conjectures~20 and~21 for maximal sets.
+For additive subsets, Csajb\'ok, Marino, and Pepe~\cite[Theorems~1--3]{CMP2024} proved subfield-linearity results for $\F_b$-subspaces in an affine space over $\F_{b^h}$, showing in particular that when $b \ge h$ and every occupied line has size at least $b^2$, an intermediate subfield span has the same directions.
+Theorem~\ref{thm:main} requires no additivity, no divisibility of line counts, no finiteness of $E$, and no lower bound on the base field.
+
+The difficulty is to find a single field acting on the completion even though individual parallel lines can have different sizes.
+We first use polynomial interpolation to constrain ratios of differences along parallel lines.
+Counting how often a dilation can carry one point of the completion to another then produces symmetries about each centre.
+Composing these symmetries gives translations, and their periods supply the vector space structure.
+
+The uniqueness statement in part~(a) also follows from earlier work, as explained in Remark~\ref{rem:fst-route}.
+Section~\ref{sec:interp} proves part~(a) via an explicit bivariate interpolant, records an alternative finite-field route through~\cite[Lemma~15]{FST2013}, deduces a clique-uniqueness theorem for Desarguesian nets generalizing~\cite[Theorem~2.1]{BGSY2026}, and establishes sharpness of $N \ge \delta$.
+Sections~\ref{sec:ratios} and~\ref{sec:dilations} prove part~(b) in a plane without a vertical direction by extracting Hasse-derivative identities and counting preserving dilations.
+Section~\ref{sec:descent} descends from a generic planar projection to arbitrary dimension and shows that the threshold $r \ge 3$ is sharp.
+Section~\ref{sec:conjectures} settles Conjectures~20 and~21 of~\cite{FST2013}.
+Section~\ref{sec:linear} applies Theorem~\ref{thm:main} to linear sets, determines the full interval of representing ranks, and removes the hypothesis $b \ge h$ from~\cite{CMP2024} and~\cite{DDPZ2026}.
+
+\section{An interpolant and the largest extension}\label{sec:interp}
+
+Throughout this section we relax the hypothesis slightly and allow $D$ to be any finite set of $\delta$ permitted directions containing all directions determined by $U$.
+Admissible now means that adjoining the point uses only directions in $D$.
+We prove the uniqueness and finiteness statement of Theorem~\ref{thm:main}(a) whenever $U$ is noncollinear and $N \ge \delta$, even when $D$ has unused directions. In that case the extension need only satisfy $D(V)\subseteq D$.
+Since $U$ is noncollinear, we have $\delta \ge 3$.
+
+\begin{proposition}\label{prop:planar-interp}
+Suppose $U \subset E^2$ is finite and noncollinear, $D$ is a finite set of $\delta$ non-vertical directions containing all directions of $U$, and $N = |U| \ge \delta$.
+Identify each direction $d \in D$ with its slope in $E$, and set
+\[
+L_P(Y) = aY - b \quad (P = (a, b) \in E^2), \qquad
+f(Y) = \prod_{d \in D} (Y - d).
+\]
+Then there exists a unique polynomial $B(X, Y) \in E[X, Y]$ of total degree at most $\delta$ and $X$-degree at most $\delta - 1$ such that
+\begin{equation}\label{eq:interp}
+B(L_P(Y), Y) = -a f(Y) \qquad (P = (a, b) \in U).
+\end{equation}
+Its homogeneous part of degree $\delta$ is $B_\delta(X, Y) = -X Y^{\delta - 1}$.
+Furthermore, a point $P = (a, b) \in E^2$ is admissible for $(U, D)$ if and only if it satisfies~\eqref{eq:interp}, and the set $V$ of all admissible points is finite and uses only directions in $D$.
+\end{proposition}
+
+\begin{proof}
+Because $D$ contains no vertical direction, the first coordinates of distinct points in $U$ are distinct, and the linear polynomials $L_P(Y) = aY - b$ are distinct elements of $E[Y]$.
+Choose a subset $U_0 \subseteq U$ of size $\delta$.
+We first construct $B(X, Y)$ satisfying~\eqref{eq:interp} on $U_0$ by adding the $\delta$ points of $U_0$ one at a time, starting from $B = 0$.
+
+Suppose $B(X, Y)$ has total degree at most $\delta$, has $X$-degree less than $j$ when $j \ge 1$ (with $B = 0$ when $j = 0$), and satisfies~\eqref{eq:interp} on a $j$-element subset $U_{\mathrm{old}} \subseteq U_0$ with $0 \le j \le \delta - 1$.
+Let $P = (a, b)$ be the next node in $U_0 \setminus U_{\mathrm{old}}$, and define
+\[
+M(X, Y) = \prod_{Q \in U_{\mathrm{old}}} (X - L_Q(Y)), \qquad
+A(Y) = -a f(Y) - B(L_P(Y), Y).
+\]
+Each factor $X - L_Q(Y)$ has total degree $1$, so $M$ has total degree $j$ and $X$-degree $j$.
+Also $\deg_Y A \le \delta$ because $\deg_{\mathrm{tot}} B \le \delta$ and $\deg_Y L_P \le 1$.
+For every $Q = (a_Q, b_Q) \in U_{\mathrm{old}}$, we have $a \ne a_Q$ and the slope $d_{P, Q} = (b - b_Q)/(a - a_Q)$ belongs to $D$, so
+\[
+L_P(Y) - L_Q(Y) = (a - a_Q)(Y - d_{P, Q}).
+\]
+Hence $M(L_P(Y), Y)$ is a nonzero constant multiple of $\prod_{d \in D} (Y - d)^{m_d}$, where $m_d$ counts the points $Q \in U_{\mathrm{old}}$ with $L_Q(d) = L_P(d)$.
+In particular, $\deg_Y M(L_P(Y), Y) = j$ and $\sum_{d \in D} m_d = j$.
+
+Fix $d \in D$ and put $c = L_P(d) = ad - b$.
+Consider the polynomial
+\[
+F(X, Y) = B(X, Y) + (X - c)\frac{f(Y)}{Y - d} \in E[X, Y].
+\]
+For every $Q = (a_Q, b_Q) \in U_{\mathrm{old}}$ with $L_Q(d) = c$, we have $L_Q(Y) - c = L_Q(Y) - L_Q(d) = a_Q(Y - d)$, so
+\[
+F(L_Q(Y), Y) = B(L_Q(Y), Y) + a_Q f(Y) = 0
+\]
+identically in $E[Y]$.
+The factors $X - L_Q(Y)$ are pairwise non-associated monic primes in the unique factorization domain $E[Y][X]$, so their product $M_d(X, Y)$ divides $F(X, Y)$ in $E[X, Y]$.
+Evaluating at $X = L_P(Y)$ gives $L_P(Y) - c = a(Y - d)$ and therefore $F(L_P(Y), Y) = -A(Y)$, while $M_d(L_P(Y), Y)$ is a nonzero scalar multiple of $(Y - d)^{m_d}$.
+Thus $(Y - d)^{m_d}$ divides $A(Y)$ for every $d \in D$.
+Since the linear factors $Y - d$ are pairwise coprime, $M(L_P(Y), Y)$ divides $A(Y)$ in $E[Y]$, and the quotient $A(Y)/M(L_P(Y), Y)$ has $Y$-degree at most $\delta - j$.
+Replacing $B$ by $B + M \cdot A / M(L_P, Y)$ satisfies~\eqref{eq:interp} on $U_{\mathrm{old}} \cup \{P\}$, preserves total degree at most $\delta$, and has $X$-degree at most $j$.
+
+After $\delta$ steps, we obtain $B(X, Y)$ of total degree at most $\delta$ and $X$-degree at most $\delta - 1$ satisfying~\eqref{eq:interp} on $U_0$.
+Let $B_\delta(X, Y)$ be its homogeneous part of degree $\delta$.
+Comparing coefficients of $Y^\delta$ in~\eqref{eq:interp} shows that $B_\delta(a, 1) = -a$ for all $\delta$ distinct first coordinates $a$ of points in $U_0$.
+Because $\deg_X B \le \delta - 1$ and $\delta \ge 3 > 1$, the univariate polynomial $B_\delta(Z, 1) + Z$ has degree at most $\delta - 1$ yet vanishes at $\delta$ distinct values, so it is identically zero.
+Thus $B_\delta(X, Y) = -X Y^{\delta - 1}$.
+
+Now let $Q = (a_Q, b_Q) \in E^2$ be any point admissible for $(U_0, D)$ with $Q \notin U_0$.
+In particular, this includes every point of $U \setminus U_0$ and every point admissible for $(U, D)$ outside $U_0$.
+No vertical direction lies in $D$, so $a_Q$ differs from the first coordinate of every point in $U_0$, and all slopes from $Q$ to $U_0$ lie in $D$.
+Repeating the divisibility argument above with $U_{\mathrm{old}} = U_0$ and $P = Q$ shows that $M(L_Q(Y), Y)$ divides $A(Y) = -a_Q f(Y) - B(L_Q(Y), Y)$ in $E[Y]$, where $\deg_Y M(L_Q(Y), Y) = \delta$.
+However, $B_\delta(a_Q Y - b_Q, Y) = -a_Q Y^\delta + b_Q Y^{\delta - 1}$ cancels the leading term $-a_Q Y^\delta$ of $-a_Q f(Y)$, so $\deg_Y A \le \delta - 1 < \delta$.
+Consequently $A = 0$, which means $Q$ already satisfies~\eqref{eq:interp}.
+Uniqueness of $B$ follows because any two polynomials of $X$-degree at most $\delta - 1$ agreeing at the $\delta$ distinct elements $L_P(Y)$ ($P \in U_0$) over $E(Y)$ must coincide.
+
+Conversely, suppose $P_1 = (a_1, b_1)$ and $P_2 = (a_2, b_2)$ are distinct solutions of~\eqref{eq:interp} in $E^2$.
+If $a_1 \ne a_2$, let $d = (b_2 - b_1)/(a_2 - a_1)$ be their joining slope.
+Then $L_{P_1}(d) = L_{P_2}(d)$, so evaluating~\eqref{eq:interp} at $Y = d$ yields $-a_1 f(d) = -a_2 f(d)$, hence $f(d) = 0$ and $d \in D$.
+If $a_1 = a_2 = a$ and $b_1 \ne b_2$, then $L_{P_2}(Y) - L_{P_1}(Y) = b_1 - b_2 \ne 0$.
+In the difference $B(L_{P_2}(Y), Y) - B(L_{P_1}(Y), Y) = 0$, the leading form $B_\delta = -X Y^{\delta - 1}$ contributes $(b_2 - b_1) Y^{\delta - 1}$ of degree $\delta - 1$, whereas every homogeneous part $B_k$ of degree $k \le \delta - 1$ satisfies
+\[
+\deg_Y \big(B_k(aY - b_2, Y) - B_k(aY - b_1, Y)\big) \le k - 1 \le \delta - 2,
+\]
+because the leading $a^i Y^i$ terms cancel in $(aY - b_2)^i - (aY - b_1)^i$.
+This contradiction rules out equal first coordinates.
+Hence $V$ is precisely the solution set of~\eqref{eq:interp}, and every pair of distinct points in $V$ has slope in $D$.
+
+Finally, fix three noncollinear points $P_1, P_2, P_3 \in U$.
+For any $Q \in V \setminus \{P_1, P_2, P_3\}$, the three lines $Q P_1$, $Q P_2$, $Q P_3$ cannot all coincide, so $Q$ is the unique intersection of two nonparallel lines with directions in $D$ passing through two points of $\{P_1, P_2, P_3\}$.
+Thus $V$ is finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a) in arbitrary dimension]
+Translate $U$ so that $0 \in U$.
+Every admissible point lies in the finite-dimensional $E$-vector space $W = \Span_E(D) \cong E^m$ ($m \ge 2$).
+Let $T$ be a $2 \times m$ matrix of $2m$ independent indeterminates over $E$, and work over the rational function field $F = E(t_{11}, \dots, t_{2m})$.
+For every nonzero vector $v = (v_1, \dots, v_m)^T \in E^m$, the first coordinate $\sum_{j=1}^m t_{1j} v_j$ of $Tv$ is nonzero in $F$, so $T$ is injective on $E^m$ and no permitted direction becomes vertical.
+Note that this also removes the non-vertical assumption when $m = 2$ and $D$ contains every direction of $E^2$.
+For any two vectors $v, w \in E^m$, expanding $\det(Tv, Tw)$ in the $2 \times 2$ minors $t_{1j} t_{2k} - t_{1k} t_{2j}$ ($1 \le j < k \le m$), which are $E$-linearly independent in $E[t_{ij}]$, shows that $\det(Tv, Tw) = 0$ in $F$ if and only if $v$ and $w$ are $E$-linearly dependent.
+Hence $T(U)$ is noncollinear in $F^2$ with $|T(U)| = N$ and permitted direction set $D' = \{T(d) : d \in D\}$ of size $\delta$.
+If $Q_1, Q_2 \in W$ are individually admissible for $(U, D)$, then $T(Q_1), T(Q_2)$ are admissible for $(T(U), D')$ in $F^2$.
+By Proposition~\ref{prop:planar-interp}, $T(V)$ is finite and every difference $T(Q_1 - Q_2)$ has direction in $D'$, which pulls back to $Q_1 - Q_2 \in \bigcup_{d \in D} d$.
+Injectivity of $T$ on $W$ gives finiteness of $V$, proving Theorem~\ref{thm:main}(a).
+\end{proof}
+
+\begin{remark}[Collinear inputs]
+If $U$ lies on an affine line $\ell$ and $N \ge \max(2, \delta)$, then any point $Q \notin \ell$ would require $N$ distinct directions in addition to the direction of $\ell$, contradicting $N \ge \delta$.
+Thus $V = \ell$ is the unique largest extension using only directions in $D$, and $V$ is finite if and only if $E$ is finite.
+If $\delta = 1$ and $N = 1$, then $V$ is likewise the unique permitted line through the single point of $U$.
+\end{remark}
+
+\begin{remark}[Alternative route to uniqueness via~\cite{FST2013}]\label{rem:fst-route}
+Over a finite field, the uniqueness statement in Theorem~\ref{thm:main}(a) can also be deduced from~\cite[Lemma~15]{FST2013}.
+Suppose two individually admissible points $P_1, P_2 \notin U$ have joining slope $d \notin D$.
+Retain a $\delta$-element subset $U_0 \subseteq U$ and form $W = U_0 \cup \{P_1, P_2\}$ of size $\delta + 2$.
+Then $D(W) \subseteq D \cup \{d\}$ has size at most $\delta + 1$, and because $d$ occurs only on the pair $\{P_1, P_2\}$, the projection of $W$ in direction $d$ takes exactly $\delta + 1$ distinct values.
+Since $\delta \ge 3$, the set $U_0$ determines some direction $d' \in D$, distinct from $d$.
+Enlarge the finite field to $\F_{q'}$ with $q' > \delta + 2$ so that $|W| < q'$ and $D(W)$ is a proper subset of the line at infinity, and apply an affine transformation sending $d'$ to $\infty$.
+In the notation of~\cite{FST2013} (recalled in Section~\ref{sec:conjectures}), $R Q = X^{q'} + H$ and Lemma~15 of~\cite{FST2013} gives $\deg_X H \le |D(W)| - 1 \le \delta$.
+Now $X + H(X, d)$ has degree at most $\delta$ and vanishes at all $\delta + 1$ projected values of $W$ in direction $d$, so $H(X, d) = -X$ identically.
+This implies $R(X, d) \mid X^{q'} - X$, which is impossible because $R(X, d)$ has a repeated root coming from $\{P_1, P_2\}$.
+
+The same incompatibility transfers to an arbitrary field $E$.
+After generic planar projection into $F^2$, let $S \subset F$ be the finitely generated $\mathbb{Z}$-subalgebra generated by all coordinates of the $\delta + 2$ points, the $\delta$ slopes in $D'$, and the inverses of the finitely many nonzero differences $x_i - x_j$ ($i \ne j$), $d'_1 - d'_2$ ($d'_1 \ne d'_2$ in $D'$), and $(y_{P_1} - y_{P_2}) - d'(x_{P_1} - x_{P_2})$ ($d' \in D'$).
+Because $S$ is a nonzero ring of finite type over the Jacobson ring $\mathbb{Z}$, the residue field $S/\mathfrak{m}$ at any maximal ideal $\mathfrak{m}$ is finite~\cite[Tag~00GB, Proposition~10.35.19]{StacksProject}.
+Reduction modulo $\mathfrak{m}$ would specialize the configuration to a finite-field counterexample, a contradiction.
+We retain the direct proof of Proposition~\ref{prop:planar-interp} because its interpolant $B(X, Y)$ is the foundation of Sections~\ref{sec:ratios} and~\ref{sec:dilations}.
+\end{remark}
+
+\begin{corollary}[Maximal cliques in Desarguesian nets]\label{cor:nets}
+In the collinearity graph of a Desarguesian net of order $q$ and degree $m \ge 1$ (points of $\AG(2, q)$, with two points adjacent when their joining line lies in a fixed set of $m$ directions), every clique of size at least $m$ is contained in a unique maximal clique.
+In particular, any two distinct maximal cliques intersect in at most $m - 1$ points.
+\end{corollary}
+
+\begin{proof}
+A clique is a subset of $\AG(2, q)$ whose determined directions lie in the fixed set $D$ of $m$ directions.
+If a clique $U$ of size at least $m$ is noncollinear, Theorem~\ref{thm:main}(a) (in the permitted-direction form of Section~\ref{sec:interp}) shows that $U$ lies in a unique maximal clique.
+If $U$ is collinear and $m \ge 2$, the collinear remark shows that the full net line containing $U$ is the unique maximal clique containing $U$.
+If $m = 1$, the graph is a disjoint union of $q$ cliques of size $q$ and the claim is immediate.
+The intersection bound follows immediately.
+\end{proof}
+
+Brouwer, Goryainov, Shalaginov, and Yip~\cite[Theorem~2.1]{BGSY2026} proved the uniqueness of the maximal clique $C_{x, L}$ containing the $m$-point seed $\{x\} \cup (x^\perp \cap L)$ formed by a point $x$ outside a net line $L$ together with all its $m - 1$ neighbors on $L$.
+Their additional structural conclusion that $C_{x, L}$ lies in two lines when $p \nmid (m - 1)$ uses that special shape.
+For $1 \le m \le q$, the distinct maximal cliques $C_{x, L}$ and $L$ intersect in precisely $m - 1$ points, showing that the intersection bound in Corollary~\ref{cor:nets} is sharp.
+
+\begin{example}[Sharpness of $N \ge \delta$ with actual directions]
+For every odd prime power $q \ge 5$, put
+\[
+U = \{(x, x^2) : x \in \F_q^\times\} \subset \AG(2, q).
+\]
+The slope joining $(x, x^2)$ and $(y, y^2)$ ($x \ne y$) is $x + y$.
+For every $d \in \F_q$, the set $\{0, d, d/2\}$ has size at most $3 < q$, so choosing $x \in \F_q \setminus \{0, d, d/2\}$ and $y = d - x$ realizes $d$ as a slope of $U$.
+Since all first coordinates are distinct, $D = \F_q$, $\delta = q$, and $N = q - 1 = \delta - 1$.
+Every point $(0, b)$ ($b \in \F_q$) is admissible, no point $(a, b)$ with $a \in \F_q^\times$ and $b \ne a^2$ is admissible, and any two distinct points $(0, b_1), (0, b_2)$ create the vertical direction outside $D$.
+Thus $U$ has precisely $q$ distinct maximal extensions $U \cup \{(0, b)\}$ with direction set $D$.
+\end{example}
+
+From Section~\ref{sec:ratios} onward, $D$ again denotes the actual set of directions determined by $U$.
+
+\section{Ratios on parallel lines}\label{sec:ratios}
+
+In this section and the next, assume $U \subset E^2$ is finite and noncollinear, $D$ is its actual set of $\delta$ directions, and no direction in $D$ is vertical.
+Let $B(X, Y)$ be the unique interpolant from Proposition~\ref{prop:planar-interp}, and let $V$ be the set of all admissible points in $E^2$.
+Assume $r \ge 2$ in this section (so $N \ge \delta + 1 > \delta$).
+We specialize to $r \ge 3$ in Section~\ref{sec:dilations}.
+
+\begin{lemma}\label{lem:char-p-and-B}
+Assume $r \ge 2$.
+Then $B_X(X, Y) = -f'(Y)$ and $E$ has positive characteristic $p$ dividing $\delta - 1$.
+Moreover, there exist a power $t \ge p$ of $p$ and an integer $e \ge 1$ such that $\delta = te + 1$, $B(X, Y) \in E[X, Y^t]$, $f'(Y) \in E[Y^t]$, and
+\begin{equation}\label{eq:B-form}
+B(X, Y) = -f'(Y) X + \sum_{i \ge 0} b_i(Y) X^{it},
+\end{equation}
+where $b_i(Y) \in E[Y^t]$ and $b_i \ne 0$ for at least one index $i \ge 1$ not divisible by $p$.
+\end{lemma}
+
+\begin{proof}
+Let $P = (a_1, b_1)$ and $Q = (a_2, b_2)$ be distinct points in $U$ with joining slope $d \in D$.
+Then $a_1 \ne a_2$ and $L_Q(Y) - L_P(Y) = (a_2 - a_1)(Y - d)$.
+Subtracting~\eqref{eq:interp} for $P$ from~\eqref{eq:interp} for $Q$, dividing by $L_Q(Y) - L_P(Y)$ in $E[Y]$, and evaluating at $Y = d$ yields
+\begin{equation}\label{eq:BX-at-d}
+B_X(L_P(d), d) = -f'(d).
+\end{equation}
+Because $r \ge 2$, each fixed $P \in U$ has a partner $Q \in U \setminus \{P\}$ in every direction $d \in D$.
+Thus $B_X(L_P(Y), Y) + f'(Y)$ vanishes at all $\delta$ elements of $D$.
+Since $\deg_{\mathrm{tot}} B \le \delta$, this polynomial has $Y$-degree at most $\delta - 1 < \delta$, so $B_X(L_P(Y), Y) = -f'(Y)$ identically in $E[Y]$ for every $P \in U$.
+Over $E(Y)$, the polynomial $B_X(X, Y) + f'(Y)$ has $X$-degree at most $\delta - 2 < N$ and vanishes at the $N$ distinct nodes $L_P(Y)$, so $B_X(X, Y) = -f'(Y)$ identically in $E[X, Y]$.
+
+Comparing the homogeneous terms of degree $\delta - 1$ in $B_X = -f'$ using $B_\delta = -X Y^{\delta - 1}$ and the monic leading term $Y^\delta$ of $f(Y)$ gives $-1 = -\delta$ in $E$.
+Since $\delta \ge 3$ as an integer, $\delta - 1 \ge 2$ vanishes in $E$, so $E$ has positive characteristic $p$ dividing $\delta - 1$.
+
+Next, $B(X, Y)$ must contain at least one term of $X$-degree greater than $1$.
+Otherwise $B(X, Y) = -f'(Y) X + b_0(Y)$, and subtracting~\eqref{eq:interp} for a pair of points of slope $d$ gives $-f'(Y)(a_2 - a_1)(Y - d) = -(a_2 - a_1)f(Y)$, hence $f(Y) = (Y - d)f'(Y)$ for every $d \in D$.
+Since $f \ne 0$, this forces $Y - d = f(Y)/f'(Y)$ to be independent of $d$, contradicting $\delta \ge 3$.
+Because $B_X = -f'(Y)$ does not depend on $X$, every $X$-exponent greater than $1$ appearing in $B$ is divisible by $p$.
+Let $t \ge p$ be the greatest power of $p$ dividing all $X$-exponents greater than $1$ in $B$.
+Then $B$ takes the form~\eqref{eq:B-form} with $b_i \ne 0$ for some $i \ge 1$ not divisible by $p$.
+
+For any polynomial $g(Y)$, write $g^{[j]}$ for its $j$-th Hasse derivative, defined as the coefficient of $T^j$ in $g(Y + T)$, and write $B_Y^{[j]}(X, Y)$ for the $j$-th Hasse derivative of $B$ with respect to $Y$.
+Replace $Y$ by $Y + T$ in~\eqref{eq:interp}, noting that $L_P(Y + T) = L_P(Y) + aT$.
+Since $t$ is a power of $p$, we have $(L_P(Y) + aT)^{it} = (L_P(Y)^t + a^t T^t)^i \equiv L_P(Y)^{it} \pmod{T^t}$.
+Comparing coefficients of $T^j$ for $1 \le j < t$ therefore gives
+\[
+B_Y^{[j]}(L_P(Y), Y) - a (f')^{[j-1]}(Y) = -a f^{[j]}(Y),
+\]
+so
+\[
+B_Y^{[j]}(L_P(Y), Y) = a\big((f')^{[j-1]}(Y) - f^{[j]}(Y)\big) \qquad (1 \le j < t,\ P = (a, b) \in U).
+\]
+For every $d \in D$, choosing two distinct points of $U$ with slope $d$ gives two equal evaluations $L_{P_1}(d) = L_{P_2}(d)$ with $a_1 \ne a_2$, forcing $(f')^{[j-1]}(d) - f^{[j]}(d) = 0$.
+Since $(f')^{[j-1]} - f^{[j]}$ has degree at most $\delta - j \le \delta - 1 < \delta$, it vanishes identically.
+Consequently $B_Y^{[j]}(L_P(Y), Y) = 0$ for all $N$ points $P \in U$.
+Because $\deg_X B_Y^{[j]} \le \delta - 1 < N$, interpolation in $X$ over $E(Y)$ yields $B_Y^{[j]} = 0$ for every $1 \le j < t$.
+By Lucas's theorem, any $Y$-exponent with a nonzero base-$p$ digit below $t$ would produce a nonzero Hasse derivative of order $p^u < t$.
+Hence $B \in E[X, Y^t]$, which also gives $f' = -B_X \in E[Y^t]$.
+Finally, the leading term $-X Y^{\delta - 1}$ of $B$ forces $t \mid (\delta - 1)$, so $\delta = te + 1$ for an integer $e \ge 1$.
+\end{proof}
+
+Now define $C(X, Y) = B_X^{[t]}(X, Y)$, the $t$-th Hasse derivative of $B$ with respect to $X$.
+By Lucas's theorem, $\binom{it}{t} \equiv i \pmod{p}$, while $X^{[t]} = 0$ because $t \ge 2$.
+Hence
+\[
+C(X, Y) = \sum_{i \ge 1} i b_i(Y) X^{(i-1)t} \in E[X^t, Y^t]
+\]
+is nonzero by Lemma~\ref{lem:char-p-and-B}.
+Every term $b_i(Y) X^{it}$ ($i \ge 1$) has total degree a multiple of $t$ and at most $\delta - 1 = te$ (since $B_\delta = -X Y^{\delta - 1}$ has $X$-degree $1$), so $\deg_{\mathrm{tot}} C \le t(e - 1)$.
+In particular, $\deg_X C \le t(e - 1) < \delta \le N$, so there exists $P_0 \in U$ such that $C(L_{P_0}(Y), Y) \ne 0$. Write $P_0=(\alpha,\beta)$.
+Since $C \in E[X^t, Y^t]$ and $L_{P_0}(Y)^t = \alpha^t Y^t - \beta^t \in E[Y^t]$, the univariate polynomial $C(L_{P_0}(Y), Y)$ belongs to $E[Y^t]$ and has degree at most $e - 1$ as a polynomial in $Y^t$.
+
+Call a slope $d \in D$ \emph{good} if $C(L_{P_0}(d), d) \ne 0$.
+Because $d \mapsto d^t$ is injective on $E$ in characteristic $p$, at most $e - 1$ slopes $d \in D$ can satisfy $C(L_{P_0}(d), d) = 0$.
+Therefore the number $g$ of good slopes satisfies
+\begin{equation}\label{eq:good-count}
+g \ge \delta - (e - 1) = (t - 1)e + 2.
+\end{equation}
+
+\begin{lemma}\label{lem:ratios}
+Assume $r \ge 2$, and set $K_0 = \{x \in E : x^t = x\}$ and $\kappa_0 = |K_0| \le t$.
+For any $P = (a, b)$ and $Q = (a + h, b + hd)$ in $V$ with $h \ne 0$,
+\begin{equation}\label{eq:ratio-id}
+h^t C(L_P(d), d) = -h f^{[t]}(d).
+\end{equation}
+If $d \in D$ is good, then $f^{[t]}(d) \ne 0$.
+Consequently, for every $P \in V$, every good slope $d$, and any two points $P + h_1(1, d)$ and $P + h_2(1, d)$ in $V$ with $h_1, h_2 \ne 0$, the ratio $h_2/h_1$ belongs to the multiplicative group $K_0^\times$ of the finite subfield $K_0$.
+\end{lemma}
+
+\begin{proof}
+Write $Z = Y - d$, so $L_Q(Y) - L_P(Y) = hZ$.
+Subtract~\eqref{eq:interp} for $P$ from~\eqref{eq:interp} for $Q$ and expand in powers of $Z$.
+Because $f'(Y) \in E[Y^t]$, we have $f'(d + Z) \equiv f'(d) \pmod{Z^t}$, so the linear term $-f'(Y) hZ$ satisfies $-f'(d + Z) hZ \equiv -h f'(d) Z \pmod{Z^{t+1}}$ and has zero coefficient at $Z^t$.
+For each higher term $b_i(Y) X^{it}$ ($i \ge 1$), write $P=(a,b)$ and set $X_0 = L_P(d + Z) = L_P(d) + aZ$.
+Since $b_i \in E[Y^t]$, we have $b_i(d + Z) \equiv b_i(d) \pmod{Z^t}$ and $X_0^t = L_P(d)^t + a^t Z^t \equiv L_P(d)^t \pmod{Z^t}$, while $(X_0^t + h^t Z^t)^i - X_0^{it} \equiv i h^t Z^t X_0^{(i-1)t} \pmod{Z^{2t}}$.
+Thus the coefficient of $Z^t$ on the left side is $h^t C(L_P(d), d)$, while the coefficient of $Z^t$ on the right side $-h f(d + Z)$ is $-h f^{[t]}(d)$, giving~\eqref{eq:ratio-id}.
+
+If $d$ is good, then $P_0 \in U$ has a partner $Q_0 \in U \setminus \{P_0\}$ of slope $d$ because $r \ge 2$.
+Applying~\eqref{eq:ratio-id} to $P_0, Q_0$ with $h \ne 0$ and $C(L_{P_0}(d), d) \ne 0$ shows that $f^{[t]}(d) \ne 0$.
+Now let $P \in V$ and let $P + h_1(1, d)$, $P + h_2(1, d)$ lie in $V$ with $h_1, h_2 \ne 0$.
+Applying~\eqref{eq:ratio-id} gives $h_1^t C(L_P(d), d) = -h_1 f^{[t]}(d) \ne 0$, which forces $C(L_P(d), d) \ne 0$ on this parallel as well.
+Dividing the two identities $h_2^t C(L_P(d), d) = -h_2 f^{[t]}(d)$ and $h_1^t C(L_P(d), d) = -h_1 f^{[t]}(d)$ yields $(h_2/h_1)^t = h_2/h_1$, so $h_2/h_1 \in K_0^\times$.
+\end{proof}
+
+\section{Dilations and translations}\label{sec:dilations}
+
+Keep the planar setup of Section~\ref{sec:ratios} and now assume $r \ge 3$.
+For $P \in V$, let $M_P \subseteq K_0^\times$ be the set of scalars $\lambda$ for which the dilation $T \mapsto \lambda T + (1 - \lambda) P$ about $P$ preserves $V$, and put $c_P = |M_P|$.
+Since $1 \in M_P$, we have $c_P \ge 1$.
+
+\begin{lemma}\label{lem:nonpreserving}
+For any $P \in V$ and any $\lambda \in K_0^\times \setminus M_P$, at most $e - 1$ points $T \in V \setminus \{P\}$ satisfy $\lambda T + (1 - \lambda) P \in V$.
+\end{lemma}
+
+\begin{proof}
+Consider the polynomial
+\[
+F_\lambda(X, Y) = B\big(\lambda X + (1 - \lambda)L_P(Y),\, Y\big) - \lambda B(X, Y) - (1 - \lambda) B(L_P(Y), Y).
+\]
+For any point $T \in V$, its image $T' = \lambda T + (1 - \lambda) P$ satisfies $L_{T'}(Y) = \lambda L_T(Y) + (1 - \lambda) L_P(Y)$ and $a_{T'} = \lambda a_T + (1 - \lambda) a_P$.
+If $F_\lambda = 0$ identically, then~\eqref{eq:interp} for $T$ and $P$ implies~\eqref{eq:interp} for $T'$, so $T' \in V$ by Proposition~\ref{prop:planar-interp}.
+Because $V$ is finite and $\lambda \ne 0$, the dilation would map $V$ onto itself, contradicting $\lambda \notin M_P$.
+Thus $F_\lambda \ne 0$.
+
+Using~\eqref{eq:B-form}, both the linear term $-f'(Y) X$ and the constant term $b_0(Y)$ cancel identically in $F_\lambda$.
+Because $\lambda \in K_0$, we have $\lambda^t = \lambda$ and $(1 - \lambda)^t = 1 - \lambda$, so
+\[
+\big(\lambda X + (1 - \lambda) L_P(Y)\big)^{it} = \big(\lambda X^t + (1 - \lambda) L_P(Y)^t\big)^i.
+\]
+Hence $F_\lambda(X, Y)$ is a nonzero polynomial in $X^t$ over $E[Y]$, of degree at most $e$ in $X^t$ since $\deg_X B \le \delta - 1 = te$.
+Whenever $T \in V$ has $T' \in V$, both $T$ and $T'$ satisfy~\eqref{eq:interp}, so $F_\lambda(L_T(Y), Y) = 0$.
+Because $z \mapsto z^t$ is injective on $E(Y)$, distinct points $T \in V$ yield distinct roots $L_T(Y)^t$ of $F_\lambda$ as a polynomial in $X^t$ over $E(Y)$.
+One root is $L_P(Y)^t$, so at most $e - 1$ points $T \in V \setminus \{P\}$ can map into $V$.
+\end{proof}
+
+\begin{lemma}\label{lem:periods}
+Let $S$ be either $U$ or $V$, and suppose $h = \min_{P \in S,\, d \in D} |S \cap (P + d)| \ge 3$.
+Then $c_P \ge h - 1$ for every $P \in S$.
+Moreover, the subring $K_S \subseteq K_0$ generated by $\bigcup_{P \in S} M_P$ is a finite subfield of $E$ of order at least $h$, the additive period group $\Lambda = \{v \in E^2 : V + v = V\}$ is a $K_S$-vector space, and $P - Q \in \Lambda$ for all $P, Q \in S$.
+\end{lemma}
+
+\begin{proof}
+Fix $P \in S$.
+For each good direction $d \in D$, let $S_d = (S \cap (P + d)) \setminus \{P\}$ and $a_d = |S_d| \ge h - 1$.
+By Lemma~\ref{lem:ratios}, each ordered pair $(Q_1, Q_2) \in S_d \times S_d$ (allowing $Q_1 = Q_2$) determines a unique scalar $\lambda \in K_0^\times$ such that $Q_2 = \lambda Q_1 + (1 - \lambda) P$.
+For a fixed good direction $d$ and a fixed $\lambda \in M_P$, each $Q_1 \in S_d$ determines at most one $Q_2 \in S_d$, so the $c_P$ scalars in $M_P$ account for at most $c_P a_d$ pairs on $P + d$.
+For a fixed $\lambda \in K_0^\times \setminus M_P$, the point $Q_1 \in V \setminus \{P\}$ uniquely determines both its direction $d$ from $P$ and its image $Q_2 = \lambda Q_1 + (1 - \lambda) P \in V$.
+By Lemma~\ref{lem:nonpreserving}, each of the $\kappa_0 - 1 - c_P$ scalars in $K_0^\times \setminus M_P$ accounts for at most $e - 1$ pairs in total across all good directions.
+Summing over all good directions gives
+\[
+\sum_{d\ \mathrm{good}} a_d^2 \le \sum_{d\ \mathrm{good}} c_P a_d + (\kappa_0 - 1 - c_P)(e - 1),
+\]
+or equivalently
+\[
+\sum_{d\ \mathrm{good}} a_d(a_d - c_P) \le (\kappa_0 - 1 - c_P)(e - 1).
+\]
+Suppose $c_P \le h - 2$.
+Then $a_d - c_P \ge 1$ and $a_d \ge h - 1 \ge 2$ for every good $d$, so the left side is at least $(h - 1)g \ge 2((t - 1)e + 2)$ by~\eqref{eq:good-count}.
+On the other hand, $\kappa_0 \le t$ and $c_P \ge 1$ give $\kappa_0 - 1 - c_P \le t - 2 < t - 1$, so the right side is at most $(t - 1)(e - 1)$, a contradiction.
+Thus $c_P \ge h - 1$.
+
+For any $P \in V$, any $\lambda \in M_P$, and any period $v \in \Lambda$, conjugating the translation $X \mapsto X + v$ by the dilation $X \mapsto \lambda X + (1 - \lambda)P$ preserves $V$ and yields the translation $X \mapsto X + \lambda v$.
+Hence $\Lambda$ is closed under multiplication by every element of $\bigcup_{P \in S} M_P$, and therefore under the subring $K_S \subseteq K_0$ they generate.
+Being a subring of the finite field $K_0$ (containing $1$), $K_S$ is a finite domain and thus a subfield of $K_0 \subseteq E$, with $|K_S| \ge 1 + c_P \ge h$.
+
+Finally, let $P, Q \in S$.
+Because $c_P, c_Q \ge h - 1 \ge 2$, we can pick $\lambda \in M_P \setminus \{1\}$ and $\mu \in M_Q \setminus \{1\}$.
+Write $\delta_{P, \lambda}(X) = \lambda X + (1 - \lambda)P$.
+Both $\delta_{P, \lambda} \circ \delta_{Q, \mu}$ and $\delta_{Q, \mu} \circ \delta_{P, \lambda}$ preserve $V$ and have the same linear part $\lambda \mu X$, so the composition $(\delta_{P, \lambda} \circ \delta_{Q, \mu}) \circ (\delta_{Q, \mu} \circ \delta_{P, \lambda})^{-1}$ preserves $V$ and equals translation by $(1 - \lambda)(1 - \mu)(P - Q)$.
+Since $(1 - \lambda)(1 - \mu) \in K_S^\times$ and $\Lambda$ is a $K_S$-vector space, multiplying by $((1 - \lambda)(1 - \mu))^{-1}$ shows that $P - Q \in \Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b) in the non-vertical planar case]
+First apply Lemma~\ref{lem:periods} with $S = U$ and $h = r \ge 3$.
+We obtain a finite subfield $K_U \subseteq K_0$ with $|K_U| \ge r$ such that $P - Q \in \Lambda$ for all $P, Q \in U$.
+For every $d \in D$, there exists a nonzero difference $v = P - Q \in \Lambda \cap d$ with $P, Q \in U$.
+Hence every occupied parallel $V \cap (X + d)$ ($X \in V$) contains $X + K_U v$, which has size $|K_U| \ge r \ge 3$.
+
+Therefore we may apply Lemma~\ref{lem:periods} a second time with $S = V$ and $h = \min_{X \in V,\, d \in D} |V \cap (X + d)| \ge r \ge 3$.
+Set $K = K_V \subseteq K_0$ and $k = |K| \ge h$.
+Fixing any $P_0 \in V$, we have $P - P_0 \in \Lambda$ for all $P \in V$ and $P_0 + \Lambda \subseteq V$, so $V = P_0 + \Lambda$ is an affine $K$-subspace of $E^2$.
+For every $X \in V$ and $d \in D$, the intersection $V \cap (X + d) = X + (\Lambda \cap d)$ is a $K$-affine space of positive dimension (since $\Lambda \cap d \ne \{0\}$), so its size is a positive power of $k$.
+In particular, $h \ge k$, which forces $k = h \ge r$.
+
+Choose a direction $d \in D$ achieving the minimum line size $k$ in $V$.
+Because $V = P_0 + \Lambda$, every occupied parallel of $V$ in direction $d$ is a coset of $\Lambda \cap d$ and thus contains exactly $k$ points.
+For each such parallel, its projected value $c = L_P(d)$ satisfies $B(c, d) = -a_P f(d) = 0$ by~\eqref{eq:interp}.
+Since $B_X(X, d) = -f'(d) \ne 0$ (by Lemma~\ref{lem:char-p-and-B} and simplicity of the roots of $f$), the polynomial $B(X, d)$ is nonzero of degree at most $\delta - 1$.
+Hence at most $\delta - 1$ parallels of direction $d$ are occupied, giving
+\begin{equation}\label{eq:V-size}
+|V| \le k(\delta - 1) < k\delta.
+\end{equation}
+Any proper affine $K$-subspace of $V$ therefore has size at most $|V|/k \le \delta - 1 < N$.
+Because $U \subseteq \aff_K U \subseteq V$, we must have $V = \aff_K U$.
+
+It remains to verify $U = V \iff r = k$.
+If $U = V$, then $r = h = k$.
+Conversely, suppose $r = k$ and assume for contradiction that some point $T$ lies in $V \setminus U$.
+For each $d \in D$, put $m_d = |V \cap (T + d)|$, which is a positive power of $k$.
+If $T + d$ meets $U$ at some point $P$, then $|U \cap (T + d)| = |U \cap (P + d)| \ge r = k$, and since $T \notin U$ we have $m_d \ge k + 1$.
+Being a power of $k$, $m_d$ must satisfy $m_d \ge k^2$.
+Since $2(m_d - k) - (m_d - 1) = m_d - 2k + 1 \ge (k - 1)^2 > 0$, this gives $|U \cap (T + d)| \le m_d - 1 \le 2(m_d - k)$.
+If $T + d$ does not meet $U$, then $|U \cap (T + d)| = 0 \le 2(m_d - k)$ trivially because $m_d \ge k$.
+Because $V$ has direction set $D$, every point of $U$ lies on $T + d$ for a unique $d \in D$, and $\sum_{d \in D}(m_d - 1) = |V| - 1$.
+Summing over $d \in D$ and applying~\eqref{eq:V-size} yields
+\[
+N = \sum_{d \in D} |U \cap (T + d)|
+\le 2 \sum_{d \in D} (m_d - k)
+= 2\big(|V| - 1 - (k - 1)\delta\big)
+< 2(\delta - 1),
+\]
+contradicting $N \ge 2\delta + 1$.
+Thus $U = V$.
+\end{proof}
+
+\section{Descent to arbitrary dimension and the threshold}\label{sec:descent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b) in arbitrary dimension]
+Translate $U$ so that $0 \in U$.
+Every admissible point lies in the finite-dimensional $E$-vector space $W = \Span_E(U) \cong E^m$ ($m \ge 2$).
+Let $T$ be the generic $2 \times m$ matrix of independent indeterminates over $E$, working over $F = E(t_{11}, \dots, t_{2m})$, as in Section~\ref{sec:interp}.
+Because $T$ is injective on $E^m$, sends no nonzero vector to a vertical vector, and preserves and reflects parallelism, the projected set $U' = T(U) \subset F^2$ is noncollinear with non-vertical direction set $D' = T(D)$ of size $\delta$ and identical occupied line counts $|U' \cap (T(P) + T(d))| = |U \cap (P + d)|$.
+In particular, $U'$ has minimum occupied line size $r \ge 3$.
+
+Applying the non-vertical planar case of Theorem~\ref{thm:main}(b) over $F$ yields $\operatorname{char}(E) = \operatorname{char}(F) = p > 0$ and a finite subfield $K \subseteq F$ of order $k \ge r$ such that the admissible set $V' \subset F^2$ for $(U', D')$ satisfies $V' = \aff_K(U')$, $k = \min_{P' \in V',\, d' \in D'} |V' \cap (P' + d')|$, and $U' = V' \iff r = k$.
+Every element of $K$ is algebraic over the prime field $\F_p \subseteq E$, hence algebraic over $E$.
+Because $E$ is algebraically closed in the pure transcendental extension $F = E(t_{11}, \dots, t_{2m})$, we have $K \subseteq E$.
+
+Put $\widetilde{V} = \aff_K U \subseteq W$.
+Since $T$ is $E$-linear and $K \subseteq E$, we have $T(\widetilde{V}) = \aff_K(T(U)) = V'$.
+Every point $Q \in \widetilde{V}$ maps into $V'$, so for every $P \in U \setminus \{Q\}$ the vector $T(Q - P)$ has direction in $D'$, hence $Q - P$ has direction in $D$.
+Thus $\widetilde{V} \subseteq V$.
+Conversely, every $Q \in V$ has $T(Q) \in V' = T(\widetilde{V})$, so $Q \in \widetilde{V}$ by injectivity of $T$ on $W$.
+Therefore $V = \aff_K U$, and $T$ induces a bijection $V \to V'$ preserving all occupied line sizes.
+This proves Theorem~\ref{thm:main}(b).
+\end{proof}
+
+\begin{remark}[Characteristic zero via supersolvable line arrangements]
+In characteristic zero, the nonexistence of a finite noncollinear set $U$ with $r \ge 2$ also follows from Abe's theorem on double points of supersolvable line arrangements~\cite[Theorem~1.3]{Abe2022}.
+After generic planar projection into $F^2$ with no vertical direction in $D$, consider the projective line arrangement $\mathcal{A}$ in $\PG(2, F)$ consisting of the lines $\ell_P$ defined by $X - aY + bZ = 0$ ($P = (a, b) \in U$) together with the pencil of lines $m_d$ defined by $Y - dZ = 0$ ($d \in D$).
+The common point $O = [1 : 0 : 0]$ of the pencil has multiplicity $\delta \ge 3$ and lies on no line $\ell_P$, so $\mathcal{A}$ is not central.
+Every other intersection point of $\mathcal{A}$ has the form $[L_P(d) : d : 1]$ and lies on $m_d$ (making $O$ a modular point and $\mathcal{A}$ supersolvable) together with the $|U \cap (P + d)| \ge r \ge 2$ lines $\ell_Q$ for $Q \in U \cap (P + d)$, giving multiplicity at least $r + 1 \ge 3$.
+Thus $\mathcal{A}$ is a non-central supersolvable line arrangement over a field of characteristic zero with no double points, contradicting~\cite[Theorem~1.3]{Abe2022}.
+\end{remark}
+
+\begin{example}[Sharpness of the threshold $r \ge 3$]
+Let $E = \F_8$ and let $U = \{(0, 0)\} \cup \{(x, x^{-1}) : x \in \F_8^\times\} \subset \AG(2, 8)$ be the graph of inversion extended by $0 \mapsto 0$.
+Because all first coordinates and all second coordinates are distinct, neither the vertical direction $\infty$ nor the horizontal slope $0$ is determined by $U$.
+For any slope $d \in \F_8^\times$, intersecting $y = dx + c$ with $U$ away from $(0, 0)$ yields $dx^2 + cx + 1 = 0$.
+When $c = 0$, this equation has the unique nonzero solution $x = d^{-1/2}$ alongside the origin $(0, 0)$, giving exactly two points.
+When $c \ne 0$, the quadratic $dx^2 + cx + 1$ has nonzero derivative $c$ in characteristic $2$, so it is separable and has either zero or two distinct roots in $\F_8^\times$.
+Hence $D = \F_8^\times$ ($\delta = 7$) and every occupied line in every determined direction meets $U$ in exactly two points, so $r = 2$.
+Since all eight first coordinates occur in $U$ and $\infty \notin D$, the set $U$ is maximal ($V = U$).
+However, $U$ is not an affine $\F_2$-subspace, because additivity $(1 + x)^{-1} = 1 + x^{-1}$ for $x \in \F_8 \setminus \{0, 1\}$ is equivalent to $x^2 + x + 1 = 0$, which has no root in $\F_8$.
+The same example works over every $\F_{2^h}$ with $h \ge 3$, since $x^2 + x + 1 = 0$ has at most two roots in $\F_{2^h}$ whereas $|\F_{2^h} \setminus \{0, 1\}| = 2^h - 2 \ge 6$.
+By contrast, when $N = q = 2^h$ and $\delta = q/2 + 1$ (the extreme minimum for $s = 2$), Sziklai~\cite[Theorem~2]{Sziklai2026} showed in a preprint that $U$ must be an affine $\F_2$-subspace.
+\end{example}
+
+\section{Two conjectures of Fancsali, Sziklai, and Tak\'ats}\label{sec:conjectures}
+
+Let $E = \F_q$ with $q = p^h$, and let $U \subset \AG(2, q)$ have size $2 \le N \le q$ and direction set $D$.
+We follow the conventions of~\cite[Sections~3--5]{FST2013}.
+For each $d \in D$, let $s(d)$ be the largest power of $p$ dividing the size of every occupied line in direction $d$.
+For finite directions define
+\begin{align*}
+R(X, Y) &= \prod_{P \in U} (X - L_P(Y)), \qquad
+Q(X, Y) = (X^q - X) \divx_X R(X, Y), \\
+H(X, Y) &= R(X, Y) Q(X, Y) - X^q,
+\end{align*}
+where $\divx_X$ denotes the polynomial quotient with respect to $X$.
+At $d = \infty$, define $R(X, \infty) = \prod_{(a, b) \in U} (X - a)$ and compute $Q(X, \infty)$ and $H(X, \infty) = R(X, \infty)Q(X, \infty) - X^q$ by univariate division in $X$.
+Note that for every root $c \in \F_q$ of $R(X, d)$ we have $H(c, d) = -c$.
+When $U$ is noncollinear, $R(X, d)$ has at least two distinct roots in $\F_q$, so $H(X, d)$ is nonconstant of degree at most $q - 1$.
+Let $t(d)$ denote the largest power of $p$ dividing all positive $X$-exponents of $H(X, d)$, so $1 \le t(d) < q$ for noncollinear $U$.
+For collinear $U$ and its unique direction $d \in D$, the polynomial $H(X, d)$ is constant and we adopt the convention $t(d) = q$.
+Set $s = \min_{d \in D} s(d)$ and $t_* = \min_{d \in D} t(d)$.
+
+An affine transformation of $\AG(2, q)$ acts on the parameter of any parallel class by an affine map $x \mapsto \gamma x + \beta$ ($\gamma \in \F_q^\times$, $\beta \in \F_q$).
+Replacing the roots of $R(X)$ by $\gamma x$ sends $H(X)$ to $\gamma H(X/\gamma)$ by uniqueness of monic division and $\gamma^q = \gamma$, preserving the set of nonzero exponents of $H$.
+Shifting the roots by $\beta$ sends $R(X)$ to $R(X - \beta)$ and $H(X)$ to $H(X - \beta) - \beta$ because $(X - \beta)^q - (X - \beta) = X^q - X$.
+Because $(X - \beta)^u = X^u - \beta^u$ for every power $u$ of $p$, we have $H(X) \in \F_q[X^u]$ if and only if $H(X - \beta) - \beta \in \F_q[X^u]$.
+Thus both $s(d)$ and $t(d)$ are affine invariants, and whenever $D$ misses at least one direction we may move a missing direction to $\infty$.
+
+Fancsali, Sziklai, and Tak\'ats~\cite[Section~5]{FST2013} posed two conjectures for a maximal affine set $U$ with direction set $D$.
+Conjecture~20 asserts that $t(d) = s(d)$ for every $d \in D$ with $t(d) > 2$.
+Conjecture~21 asserts that if $t_* = s > 2$, then $U$ is an affine $\F_s$-subspace.
+We prove a stronger form of Conjecture~21 and refute Conjecture~20.
+
+\begin{theorem}\label{thm:conj21}
+Let $U \subset \AG(2, q)$ be a noncollinear subset of size $N \le q$ with $s > 2$, and let $V$ and $K$ (of order $k$) be given by Theorem~\ref{thm:main}.
+Put $b_0 = 1 + \gcd(q - 1, t_* - 1)$.
+Then
+\[
+s \le r \le k \le b_0 \le t_*,
+\]
+and $K$ is a subfield of $\F_{b_0} = \F_q \cap \F_{t_*}$.
+In particular, the following three statements hold.
+\begin{enumerate}
+\item[(a)] If $U$ is maximal ($U = V$), then $s = k$ and $U$ is an affine $\F_s$-subspace.
+This proves~\cite[Conjecture~21]{FST2013} without requiring $t_* = s$.
+\item[(b)] Conversely, if $s = b_0$ (in particular, if $s = t_*$), then $U = V$ without assuming maximality.
+\item[(c)] If $[\F_q : \F_p]$ is prime, then $p$ must be odd, $s = b_0 = p$, and $U = V$ is an affine $\F_p$-subspace.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $s > 2$ is a power of $p$, we have $r \ge s \ge 3$, so $2\delta < N \le q$.
+Thus $D$ misses at least one direction, which we move to $\infty$.
+Set $G(Y) = (Y^q - Y)/f(Y) \in \F_q[Y]$, where $f(Y) = \prod_{d \in D}(Y - d)$.
+For every $P = (a, b) \in U$, we have $a^q = a$ and $b^q = b$, so
+\[
+L_P(Y)^q - L_P(Y) + G(Y) B(L_P(Y), Y) = a(Y^q - Y) - a G(Y) f(Y) = 0.
+\]
+Hence $R(X, Y)$ divides $X^q - X + G(Y) B(X, Y)$ in $\F_q[Y][X]$.
+Because $\deg_X B \le \delta - 1 < N = \deg_X R$, uniqueness of Euclidean division yields
+\[
+R(X, Y) Q(X, Y) = X^q - X + G(Y) B(X, Y), \qquad
+H(X, Y) = -X + G(Y) B(X, Y).
+\]
+Differentiating $Y^q - Y = G(Y) f(Y)$ and evaluating at $d \in D$ gives $G(d) f'(d) = -1$ (so $G(d) \ne 0$).
+Substituting~\eqref{eq:B-form} into $H(X, d)$ cancels the linear term $-X$ and leaves
+\[
+H(X, d) = G(d) \sum_{i \ge 0} b_i(d) X^{it},
+\]
+where $t$ is the power of $p$ from Lemma~\ref{lem:char-p-and-B}.
+Thus every positive $X$-exponent of $H(X, d)$ is a multiple of $t$, giving $t(d) \ge t$ for all $d \in D$.
+On the other hand, Lemma~\ref{lem:char-p-and-B} supplies an index $i \ge 1$ not divisible by $p$ with $b_i(Y) \ne 0$.
+Because $\deg_{\mathrm{tot}} B \le \delta$ and $it \ge 2$, we have $\deg_Y b_i < \delta = |D|$, so $b_i(d) \ne 0$ for some $d \in D$.
+For that $d$, the nonzero term $G(d) b_i(d) X^{it}$ forces $t(d) \le t$.
+Therefore $t_* = t$.
+
+From Section~\ref{sec:dilations}, $K = K_V$ is a subfield of $K_0 = \{x \in \F_q : x^t = x\}$.
+Since $\F_q^\times$ is cyclic of order $q - 1$, we have $|K_0| = 1 + \gcd(q - 1, t_* - 1) = b_0 \le t_*$, establishing $s \le r \le k \le b_0 \le t_*$.
+If $U$ is maximal, then $U = V$ is an affine $K$-subspace, so every occupied line has size a positive power of $k$ and the value $k$ occurs, giving $s = k$.
+Conversely, if $s = b_0$, then $r = k$ and Theorem~\ref{thm:main}(b) forces $U = V$.
+Finally, if $h = [\F_q : \F_p]$ is prime, then $1 < t_* < q$ implies $t_* = p^v$ with $1 \le v < h$, so $\gcd(h, v) = 1$ and $b_0 = p^{\gcd(h, v)} = p$.
+Because $2 < s \le b_0 = p$, the case $p = 2$ cannot occur, while for odd $p$ we obtain $s = b_0 = p$ and $U = V$ is an affine $\F_p$-subspace.
+\end{proof}
+
+For completeness, a maximal collinear subset of $\AG(2, q)$ is a full line, which satisfies $s = t_* = q$ and is an affine $\F_q$-subspace.
+
+\begin{proposition}[Maximal counterexamples to Conjecture~20]\label{prop:conj20}
+Fix any prime power $b \ge 2$ and any integer $j \ge 2$.
+Over $K = \F_b$, let $A(Z) = Z^{j+1} + Z^j + 1 \in K[Z]$.
+There exist infinitely many integers $m \ge 2j + 1$ such that $A(Z) \mid Z^m - 1$ in $K[Z]$.
+For any such $m$, set $n = m - j - 1 \ge j$ and $q = b^m$, and let $P(X) \in K[X]$ be obtained from $(Z^m - 1)/A(Z)$ by replacing each $Z^i$ with $X^{b^i}$.
+Let $T = \ker P \subset \F_q$.
+Then $U = K \times T \subset \AG(2, q)$ is a maximal affine set of size $b^{n+1} < q$ with direction set $D = T \cup \{\infty\}$ satisfying
+\[
+s(d) = b \quad \textrm{and} \quad t(d) = b^j > b \qquad (d \in T), \qquad
+s(\infty) = t(\infty) = b^n.
+\]
+In particular, $s = b$ and $t_* = b^j > \max(2, s)$.
+\end{proposition}
+
+\begin{proof}
+Because $A(0) = 1$, the residue class of $Z$ is a unit in the finite ring $K[Z]/(A(Z))$ and therefore has finite multiplicative order $m_0$.
+Every sufficiently large multiple $m$ of $m_0$ satisfies $m \ge 2j + 1$ and $A(Z) \mid Z^m - 1$.
+Write $B_0(Z) = (Z^m - 1)/A(Z) = Z^n + c_{n-1} Z^{n-1} + \cdots + c_0 \in K[Z]$.
+Comparing the coefficients of $Z^{m-1}$ and $Z^0$ in $A(Z) B_0(Z) = Z^m - 1$ gives $c_{n-1} = -1$ and $c_0 = -1$.
+Passing to $K$-linearized polynomials turns multiplication into composition, yielding
+\[
+P(X)^{b^{j+1}} + P(X)^{b^j} + P(X) = X^q - X.
+\]
+Hence $P(X)$ divides $X^q - X$ and splits into distinct linear factors over $\F_q$, so $T = \ker P$ is an $n$-dimensional $K$-subspace of $\F_q$ and $P(X) = \prod_{x \in T} (X - x)$.
+If $\lambda \in \F_q^\times$ satisfies $\lambda T = T$, then $P(\lambda X)$ and $\lambda^{b^n} P(X)$ have the same degree, leading coefficient, and simple roots, so $P(\lambda X) = \lambda^{b^n} P(X)$.
+Comparing the coefficients of $X^{b^{n-1}}$ using $c_{n-1} = -1$ yields $\lambda^{b^{n-1}} = \lambda^{b^n}$, hence $\lambda^b = \lambda$ and $\lambda \in K$.
+
+The set $U = K \times T$ has size $b^{n+1} = b^{m-j} < q$ and direction set $D = T \cup \{\infty\}$.
+To check maximality, suppose $(u, v) \in \F_q^2$ is admissible for $(U, D)$, and pick $a \in K \setminus \{u\}$.
+For every $x \in T$, the slope $(v - x)/(u - a)$ belongs to $T$, so $v - T \subseteq (u - a)T$.
+Equality holds by cardinality, and taking pairwise differences yields $T = (u - a)T$.
+By the stabilizer property above, $u - a \in K$, so $u \in K$ and hence $v \in T$.
+Thus $(u, v) \in U$, proving that $U$ is maximal.
+
+For each finite $d \in T$, the projection $(a, x) \mapsto ad - x$ maps $K \times T$ onto $T$ with uniform fiber size $b$, so $s(d) = b$ and $R(X, d) = P(X)^b$.
+Because $j \ge 2$, we have $b^j > b$, so
+\[
+X^q - X = P(X)^b\big(P(X)^{b^{j+1} - b} + P(X)^{b^j - b}\big) + P(X)
+\]
+with $\deg P = b^n < b^{n+1} = \deg P^b$.
+Hence the remainder is $P(X)$, giving
+\[
+H(X, d) = -X - P(X) = P(X)^{b^{j+1}} + P(X)^{b^j} - X^q.
+\]
+The leading term $X^{b^{n+j+1}} = X^q$ of $P(X)^{b^{j+1}}$ cancels $-X^q$.
+Every surviving exponent is of the form $b^{i+j+1}$ or $b^{i+j}$ ($i \ge 0$), hence a multiple of $b^j$, and the lowest term is $c_0 X^{b^j} = -X^{b^j} \ne 0$.
+Thus $t(d) = b^j$.
+
+At $d = \infty$, the first-coordinate projection hits each $a \in K$ with multiplicity $b^n$, so $s(\infty) = b^n$ and $R(X, \infty) = J(X)^{b^n}$, where $J(X) = X^b - X$.
+In the telescoping identity $X^q - X = \sum_{i=0}^{m-1} J(X)^{b^i}$, the terms with $i \ge n$ are divisible by $J(X)^{b^n}$, while the terms with $i < n$ sum to $X^{b^n} - X$ of degree $b^n < b^{n+1}$.
+Hence $H(X, \infty) = -X - (X^{b^n} - X) = -X^{b^n}$ and $t(\infty) = b^n$.
+Since $n \ge j$, we conclude $s = b$ and $t_* = b^j$.
+\end{proof}
+
+\begin{example}
+Taking $b = 2$, $j = 2$, and $m = 7$ in Proposition~\ref{prop:conj20} uses $(Z^3 + Z^2 + 1)(Z^4 + Z^3 + Z^2 + 1) = Z^7 + 1$ over $\F_2$ to give $P(X) = X^{16} + X^8 + X^4 + X$ and a $32$-point maximal set $U \subset \AG(2, 128)$ with $s(d) = 2$ and $t(d) = 4$ for all $16$ finite directions $d \in T$ (and $s(\infty) = t(\infty) = 16$).
+Taking $b = 3$, $j = 2$, and $m = 8$ uses $(Z^3 + Z^2 + 1)(Z^5 - Z^4 + Z^3 + Z^2 - 1) = Z^8 - 1$ over $\F_3$ to give a $729$-point maximal set $U \subset \AG(2, 6561)$ with $s = 3 > 2$ and $t_* = 9$.
+Thus Conjecture~20 fails even under the stronger hypothesis $s > 2$.
+\end{example}
+
+\section{Consequences for linear sets}\label{sec:linear}
+
+Now let $E = \F_{b^h}$ for a prime power $b$ and positive integer $h$, and let $U$ be an $\F_b$-vector subspace of an $E$-vector space $W$ that is not contained in a single $E$-line (equivalently, $U$ is noncollinear as an affine point set).
+Put $m = \dim_{\F_b} U$.
+Since $U$ is an $\F_b$-subspace, every occupied parallel $U \cap (P + d)$ is a coset of $U \cap d$, so its size is $b^{w_U(d)}$, where $w_U(d) = \dim_{\F_b}(U \cap d)$ is the $\F_b$-weight of the projective point $d \in D = L_U \subseteq \PG(W)$.
+Let $a = \min_{d \in D} w_U(d) \ge 1$ be the minimum positive point weight, so $r = b^a$.
+
+\begin{proposition}\label{prop:additive}
+Suppose $U$ is an $m$-dimensional $\F_b$-subspace of an $\F_{b^h}$-vector space, not contained in a single $\F_{b^h}$-line, with minimum positive point weight $a$ satisfying $b^a \ge 3$.
+Let $V$ and $K$ be given by Theorem~\ref{thm:main}.
+Then $\F_b \subseteq K$, so $K = \F_{b^d}$ and $|V| = b^n$ for positive integers $d, n$ satisfying
+\[
+d \mid h, \qquad d \ge a, \qquad n = m + d - a, \qquad d \mid (m - a).
+\]
+\end{proposition}
+
+\begin{proof}
+Because $0 \in U$, Theorem~\ref{thm:main}(b) gives $V = \Span_K U$, a $K$-vector space.
+Every scalar $\lambda \in \F_b^\times$ fixes $U$ and preserves every direction in $D$, so $\lambda V$ is an extension of $U$ with direction set $D$.
+By uniqueness of $V$, we have $\lambda V = V$.
+For a minimum direction $d_1 \in D$ of $V$, the intersection $V \cap d_1$ is a one-dimensional $K$-subspace $K v_0$ ($v_0 \ne 0$) preserved by $\lambda$, whence $\lambda \in K$.
+Thus $\F_b \subseteq K \subseteq \F_{b^h}$, so $k = |K| = b^d$ with $d \mid h$ and $d \ge a$ (since $b^d = k \ge r = b^a$).
+Writing $|V| = b^n$, we have $d \mid n$ because $V$ is a $K$-vector space.
+
+Projecting along a direction $d_0 \in D$ of weight $a$ in $U$ gives $b^{m-a}$ occupied fibers of $U$, each contained in one of the $|V|/|V \cap d_0| \le b^{n-d}$ occupied fibers of $V$, whence $m - a \le n - d$.
+On the other hand, $N - 1 \ge (b^a - 1)\delta$ gives $|U| > (b^a - 1)\delta$, while~\eqref{eq:V-size} (after generic projection) gives $|V| < b^d \delta$.
+Using $b^a - 1 \ge b^{a-1}$ (which holds for all $b \ge 2$ and $a \ge 1$), we obtain
+\[
+b^{n-m} = \frac{|V|}{|U|} < \frac{b^d}{b^a - 1} \le b^{d - a + 1}.
+\]
+Because the exponents are integers, $n - m \le d - a$, so $m - a = n - d$.
+Hence $n = m + d - a$, and $d \mid n$ implies $d \mid (m - a)$.
+\end{proof}
+
+\subsection{The interval of representing dimensions}\label{subsec:ranks}
+
+Fix $E = \F_{b^h}$, an $E$-vector space $W$, and a subset $D \subseteq \PG(W)$ of size $\delta \ge 2$ that is represented as $D = L_U$ by some $\F_b$-subspace $U \subseteq W$.
+Because $U$ contains vectors on two distinct $E$-lines, their sum gives a third $E$-line, so automatically $\delta \ge b + 1 \ge 3$.
+Define
+\[
+M = \lfloor \log_b(\delta - 1) \rfloor, \qquad
+d_{\max} = \max\{j : j \mid h,\ D \textrm{ admits an } \F_{b^j}\textrm{-linear representation in } W\}.
+\]
+The maximum is numerical, and we make no assumption about divisibility among all degrees $j$ that occur for different representations of $D$.
+
+\begin{corollary}\label{cor:ranks}
+The possible $\F_b$-dimensions of $\F_b$-subspaces of $W$ representing $D$ form precisely the integer interval
+\[
+M + 1,\ M + 2,\ \dots,\ M + d_{\max}.
+\]
+Every representation of $\F_b$-dimension $M + i$ has minimum positive point weight $i$.
+Every representation of $\F_b$-dimension $M + d_{\max}$ is itself $\F_{b^{d_{\max}}}$-linear.
+In particular, $d_{\max} \mid \gcd(h, M)$.
+\end{corollary}
+
+\begin{proof}
+Let $U' \subseteq W$ be any $\F_b$-subspace representing $D$, of $\F_b$-dimension $m$ and minimum positive point weight $a \ge 1$.
+Counting nonzero vectors in $U'$ gives $\delta(b^a - 1) \le b^m - 1$, so
+\[
+\delta \le \frac{b^m - 1}{b^a - 1} < b^{m - a + 1}
+\]
+(since $b^{m+1} - b^{m - a + 1} > b^m - 1$ for all $b \ge 2$ and $a \ge 1$).
+In particular, $|U'| = b^m \ge \delta + 1 > \delta$, even when $b = 2$ and $a = 1$.
+After generic planar projection $T$ into $F^2$ (as in Section~\ref{sec:interp}), Proposition~\ref{prop:planar-interp} provides $B(X, Y)$ of $X$-degree at most $\delta - 1$ for $T(U')$ and $T(D)$.
+At a direction $d_0 \in D$ of weight $a$ in $U'$, let $d' \in T(D)$ be its projected slope. Each of the $b^{m-a}$ occupied parallels gives a distinct root of $B(X, d')$.
+Because $d_0 \in D$, at least two points of $T(U')$ lie on the line through $P = T(0)$ of slope $d'$, so~\eqref{eq:BX-at-d} gives $B_X(L_P(d'), d') = -f'(d') \ne 0$.
+Thus $B(X, d')$ is nonzero of degree at most $\delta - 1$, forcing $b^{m-a} \le \delta - 1$.
+Together with $\delta - 1 < b^{m - a + 1}$, this proves $m - a = M$ for every representation $U'$.
+
+If $a \ge 2$, then $b^a \ge 4 \ge 3$, so Proposition~\ref{prop:additive} yields a representation of $D$ over $\F_{b^d}$ with $d \mid h$ and $d \ge a$, whence $a \le d_{\max}$.
+This inequality is trivial when $a = 1$.
+Thus every representation has $1 \le a \le d_{\max}$ and dimension $m = M + a \in \{M + 1, \dots, M + d_{\max}\}$.
+
+Conversely, let $U_{\max} \subseteq W$ be an $\F_{b^{d_{\max}}}$-linear representation of $D$.
+Its scalar closure forces every positive point weight to be a positive multiple of $d_{\max}$, so its minimum weight is at least $d_{\max}$ and hence equals $d_{\max}$.
+Therefore $\dim_{\F_b} U_{\max} = M + d_{\max}$, and since $d_{\max} \mid \dim_{\F_b} U_{\max}$ we obtain $d_{\max} \mid \gcd(h, M)$.
+For every $0 \le c \le d_{\max} - 1$, any $\F_b$-subspace of $U_{\max}$ of $\F_b$-codimension $c$ meets every line $d \in D$ in $\F_b$-dimension at least $d_{\max} - c \ge 1$ by Grassmann's formula, so it represents $D$ with $\F_b$-dimension $M + d_{\max} - c$.
+This realizes the entire interval $M + 1, \dots, M + d_{\max}$.
+
+Finally, let $U'$ be any representation of dimension $M + d_{\max}$, so its minimum weight is $a = d_{\max}$.
+If $d_{\max} = 1$, then $U'$ is trivially $\F_b$-linear.
+If $d_{\max} > 1$, then $b^a \ge 4 \ge 3$, and Proposition~\ref{prop:additive} produces an $\F_{b^d}$-linear completion $V' = \Span_{\F_{b^d}} U'$ representing $D$ with $d \mid h$ and $d \ge a = d_{\max}$.
+By maximality of $d_{\max}$, we have $d = d_{\max} = a$, so $\dim_{\F_b} V' = m + d - a = m = \dim_{\F_b} U'$.
+Thus $U' = V'$ is itself $\F_{b^{d_{\max}}}$-linear.
+\end{proof}
+
+The size bounds $b^{m-a} + 1 \le \delta \le (b^m - 1)/(b^a - 1)$ and the identity $m - a = M$ were proved earlier by Adriaensen and Santonastaso~\cite[Proposition~30]{AS2024}, while the truncation step producing lower ranks appears in~\cite[Lemma~25]{AS2024}.
+Note that the proof above yields a short alternative derivation of the lower bound $\delta \ge b^{m-a} + 1$ directly from Proposition~\ref{prop:planar-interp}.
+The new content from Proposition~\ref{prop:additive} is that the maximum possible dimension equals $M + d_{\max}$ and that every representation at the upper endpoint is automatically $\F_{b^{d_{\max}}}$-linear (no uniqueness up to scalar multiplication is asserted).
+
+\subsection{Relation to the geometric field of linearity}\label{subsec:geom-field}
+
+Proposition~\ref{prop:additive} settles in full generality the main open problem of Jena and Van de Voorde~\cite[Section~4]{JVdV2022} for linear sets without points of weight one.
+Every $\F_b$-subspace $U$ with minimum positive weight $a > 1$ admits a larger-field span $\Span_{\F_{b^d}} U$ ($d \mid h$, $d \ge a$) defining the exact same projective point set, although $U$ itself may be a proper subspace of that span (for a single projective point, the full $E$-line already gives an $E$-linear representation).
+
+Previously, Csajb\'ok, Marino, and Pepe~\cite[Theorems~1--3]{CMP2024} proved this when $h \mid m$ (showing $U$ itself is $\F_{b^a}$-linear) and in the large-base range $b \ge h$.
+De Beule, Demuys, Polverino, and Zullo~\cite[Theorem~3.7]{DDPZ2026} obtained in their preprint the dimension formula $\dim_{\F_b} \Span_{\F_{b^d}} U = m + d - a$ under the hypotheses $b \ge h$ and $m \le (\dim_E \Span_E U - 1)h$, and deduced several consequences for few-weight linear sets and divisible rank-metric codes.
+Proposition~\ref{prop:additive} does not require either size bound in~\cite[Theorem~2]{CMP2024} or~\cite[Theorem~3.7]{DDPZ2026}.
+For example, when $h$ is prime, every linear set that is a proper subset of the projective space spanned by it over $\F_{b^h}$ must possess a point of weight one in every $\F_b$-linear representation, because $a \ge 2$ forces $d = h$ and hence $V = \Span_E U$ fills its projective span.
+Under the rank bound above, $|L_U|\le (b^m-1)/(b-1)< b^{h(\dim_E\Span_E U-1)}$, so the support is proper. This removes the restriction $b \ge h$ from~\cite[Corollary~3.12]{DDPZ2026}.
+
+\begin{remark}[Computational checks]
+Exhaustive enumeration in Python over all $422{,}916$ binary subspaces of $\F_4^2$, $\F_4^3$, $\F_8^2$, and $\F_{16}^2$ ($421{,}551$ noncollinear, yielding $15{,}715$ distinct direction sets) confirmed the rank interval and upper-endpoint scalar closure of Corollary~\ref{cor:ranks} on every case.
+A separate script verified the $32$-point counterexample in $\AG(2, 128)$ directly against all $16{,}352$ exterior points and all $17$ determined directions.
+\end{remark}
+
+\section*{Methods}
+The proofs are independent of computation.
+The supplementary programs use exact arithmetic to check the finite examples and search for counterexamples in small planes.
+OpenAI tools, Gemini 4 Neon and Claude Opus 5.5 assisted with this research.
+Their roles included mathematical development, proof construction, drafting, literature searches and independent checks.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Data and code availability.} The supplementary material contains the source code, instructions and recorded output for the computational checks. All inputs are generated by the programs. No external dataset is required.
+
+\noindent\emph{This working preprint has received AI-assisted review. It has not undergone human peer review.}
+
+\begin{thebibliography}{99}
+
+\bibitem{Abe2022}
+T.~Abe,
+\emph{Double points of free projective line arrangements},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022} (2022), no.~3, 1811--1824.
+\url{https://doi.org/10.1093/imrn/rnaa145} (arXiv:1911.10754).
+
+\bibitem{AS2024}
+S.~Adriaensen and P.~Santonastaso,
+\emph{On the minimum size of linear sets},
+Electron.\ J.\ Combin.\ \textbf{31} (2024), no.~4, \#P4.52.
+\url{https://doi.org/10.37236/12424}.
+
+\bibitem{Ball2003}
+S.~Ball,
+\emph{The number of directions determined by a function over a finite field},
+J.\ Combin.\ Theory Ser.\ A \textbf{104} (2003), 341--350.
+
+\bibitem{BBBSS1999}
+A.~Blokhuis, S.~Ball, A.~E.~Brouwer, L.~Storme, and T.~Sz\H{o}nyi,
+\emph{On the number of slopes of the graph of a function defined on a finite field},
+J.\ Combin.\ Theory Ser.\ A \textbf{86} (1999), 187--196.
+
+\bibitem{BGSY2026}
+A.~E.~Brouwer, S.~Goryainov, L.~Shalaginov, and C.~H.~Yip,
+\emph{Cliques in Paley graphs of square order and in Peisert graphs},
+Des.\ Codes Cryptogr.\ \textbf{94} (2026), art.~101.
+\url{https://doi.org/10.1007/s10623-026-01850-w} (arXiv:2503.09914).
+
+\bibitem{CMP2024}
+B.~Csajb\'ok, G.~Marino, and V.~Pepe,
+\emph{On the maximum field of linearity of linear sets},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{56} (2024), 3300--3315.
+\url{https://doi.org/10.1112/blms.13133} (arXiv:2306.07488).
+
+\bibitem{DDPZ2026}
+J.~De~Beule, L.~Demuys, O.~Polverino, and F.~Zullo,
+\emph{Few-weight linear sets and divisibility of rank-metric codes},
+preprint (2026), arXiv:2611.08044.
+
+\bibitem{FST2013}
+Sz.~L.~Fancsali, P.~Sziklai, and M.~Tak\'ats,
+\emph{The number of directions determined by less than $q$ points},
+J.\ Algebraic Combin.\ \textbf{37} (2013), 27--37.
+\url{https://doi.org/10.1007/s10801-012-0357-1} (arXiv:1407.5638).
+
+\bibitem{JVdV2022}
+D.~Jena and G.~Van~de~Voorde,
+\emph{The geometric field of linearity of linear sets},
+Des.\ Codes Cryptogr.\ \textbf{90} (2022), 779--799.
+\url{https://doi.org/10.1007/s10623-022-01011-9} (arXiv:2109.12749).
+
+\bibitem{Redei1970}
+L.~R\'edei,
+\emph{L\"uckenhafte Polynome \"uber endlichen K\"orpern},
+Birkh\"auser, Basel, 1970.
+
+\bibitem{StacksProject}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Tag~00GB (Proposition~10.35.19),
+\url{https://stacks.math.columbia.edu/tag/00GB}.
+
+\bibitem{Sziklai2026}
+P.~Sziklai,
+\emph{Functions determining few directions: the final missing case},
+preprint (2026), arXiv:2610.28002.
+
+\bibitem{Szonyi1996}
+T.~Sz\H{o}nyi,
+\emph{On the number of directions determined by a set of points in an affine Galois plane},
+J.\ Combin.\ Theory Ser.\ A \textbf{74} (1996), 141--146.
+
+\bibitem{Szonyi1999}
+T.~Sz\H{o}nyi,
+\emph{Around R\'edei's theorem},
+Discrete Math.\ \textbf{208/209} (1999), 557--575.
+
+\end{thebibliography}
+
+\end{document}
